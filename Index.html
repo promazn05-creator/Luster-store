@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUSTRE - Accessories for Him & Her</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap');
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0b0f17; color: #f8fafc; }
+    .brand-title { font-family: 'Cinzel', serif; letter-spacing: 3px; }
+    .gold-gradient { background: linear-gradient(135deg, #e6ca65 0%, #f7e7a9 50%, #b8860b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gold-bg { background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%); }
+    .glass-card { background: rgba(18, 24, 38, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.25); }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+
+  <!-- Header / Navigation -->
+  <header class="glass-card sticky top-0 z-50 px-6 py-4 border-b border-amber-500/30 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <h1 class="text-3xl font-extrabold gold-gradient tracking-widest brand-title">LUSTRE</h1>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="toggleAdminModal()" class="bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-500/40 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
+        <i class="fa-solid fa-user-lock"></i> ئەدمین
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner Section -->
+  <section class="max-w-6xl mx-auto my-6 px-4">
+    <div class="relative overflow-hidden rounded-3xl border border-amber-500/30 glass-card">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center p-8">
+        <div>
+          <h2 class="text-4xl md:text-5xl font-extrabold mb-2 gold-gradient brand-title">LUSTRE</h2>
+          <p class="text-amber-400/90 text-sm font-medium tracking-wide mb-4">Accessories for Him & Her</p>
+          <p class="text-slate-300 text-base mb-6 leading-relaxed">ئێکسسوارات بۆ کچ و کوڕ • کاتژمێر • ملوانکە • بازنە • گوارە</p>
+          <div class="flex gap-4">
+            <a href="#products-section" class="gold-bg text-slate-950 font-bold px-6 py-3 rounded-xl shadow-lg hover:opacity-90 transition">بینینی بەرهەمەکان</a>
+          </div>
+        </div>
+        <div class="flex justify-center">
+          <img src="https://i.postimg.cc/QxY9N4CT/IMG-2617.jpg" alt="LUSTRE Banner" class="rounded-2xl shadow-2xl border border-amber-500/20 max-h-80 object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Products Section -->
+  <main id="products-section" class="max-w-6xl mx-auto px-4 mt-10">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-2xl font-bold border-r-4 border-amber-500 pr-3 gold-gradient">بەرهەمە بەردەستەکان</h3>
+      <input type="text" id="searchInput" oninput="filterProducts()" placeholder="گەڕان بۆ بەرهەمەکان..." class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500 w-48 md:w-64">
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div id="loadingText" class="col-span-full text-center py-12 text-slate-400">
+        <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-amber-500 block"></i>
+        لەبارکردنی بەرهەمەکان لە داتابەیسەوە...
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-card border border-amber-500/40 rounded-3xl max-w-md w-full p-6 relative">
+      <button onclick="toggleAdminModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-xl">&times;</button>
+      
+      <!-- Login Form -->
+      <div id="adminLoginForm">
+        <h3 class="text-xl font-bold gold-gradient mb-4 text-center">چوونەژوورەوەی ئەدمین</h3>
+        <input type="password" id="adminPasswordInput" placeholder="پاسۆڕد بنووسە..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-4 focus:outline-none focus:border-amber-500">
+        <button onclick="checkAdminPassword()" class="w-full gold-bg text-slate-950 font-bold py-3 rounded-xl hover:opacity-90 transition">چوونەژوورەوە</button>
+      </div>
+
+      <!-- Admin Panel -->
+      <div id="adminPanel" class="hidden">
+        <h3 class="text-xl font-bold gold-gradient mb-4 text-center">زیادکردنی بەرهەمی نوێ</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">ناوی بەرهەم</label>
+            <input type="text" id="pName" placeholder="نموونە: کاتژمێری فڵان" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">نرخ (دینار)</label>
+            <input type="number" id="pPrice" placeholder="نموونە: 15000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">بەستەری وێنە (Image URL)</label>
+            <input type="text" id="pImg" placeholder="https://..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+          </div>
+          <button onclick="addProductToFirebase()" id="saveBtn" class="w-full gold-bg text-slate-950 font-bold py-3 rounded-xl mt-2 hover:opacity-90 transition">زیادکردن بۆ داتابەیس</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const firebaseConfig = {
+      databaseURL: "https://elia-store-default-rtdb.firebaseio.com"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const productsRef = ref(db, 'products');
+
+    let allProducts = [];
+    let isAdmin = false;
+
+    onValue(productsRef, (snapshot) => {
+      const data = snapshot.val();
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      allProducts = [];
+
+      if (data) {
+        Object.keys(data).forEach(key => {
+          allProducts.push({ id: key, ...data[key] });
+        });
+        renderProducts(allProducts);
+      } else {
+        grid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-400">هیچ بەرهەمێک لە داتابەیسدا نییە.</div>';
+      }
+    });
+
+    window.renderProducts = function(items) {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "glass-card rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between hover:border-amber-500/50 transition";
+        card.innerHTML = `
+          <div class="relative group">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-56 object-cover">
+            ${isAdmin ? `<button onclick="deleteProduct('${item.id}')" class="absolute top-2 left-2 bg-red-600 text-white p-2 rounded-xl text-xs hover:bg-red-700 transition"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <h4 class="font-bold text-slate-100 mb-2">${item.name}</h4>
+            <div class="flex justify-between items-center mt-3">
+              <span class="gold-gradient font-extrabold text-lg">${Number(item.price).toLocaleString()} د.ع</span>
+              <a href="https://wa.me/9647504212788?text=سڵاو،%20داوای%20ئەم%20بەرهەمەم%20هەیە:%20${encodeURIComponent(item.name)}" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-3 py-2 rounded-xl font-bold transition flex items-center gap-1">
+                <i class="fa-brands fa-whatsapp text-sm"></i> داواکردن
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    };
+
+    window.addProductToFirebase = function() {
+      const name = document.getElementById('pName').value.trim();
+      const price = document.getElementById('pPrice').value.trim();
+      const image = document.getElementById('pImg').value.trim();
+
+      if (!name || !price || !image) {
+        alert('تکایە هەموو خانەکان پڕبکەرەوە!');
+        return;
+      }
+
+      push(productsRef, { name, price, image })
+        .then(() => {
+          document.getElementById('pName').value = '';
+          document.getElementById('pPrice').value = '';
+          document.getElementById('pImg').value = '';
+          alert('بەرهەمەکە لە Firebase سەرکەوتووانە تۆمارکرا!');
+        })
+        .catch((err) => alert('هەڵەیەک ڕوویدا: ' + err.message));
+    };
+
+    window.deleteProduct = function(id) {
+      if (confirm('دڵنیایت لە سڕینەوەی ئەم بەرهەمە؟')) {
+        remove(ref(db, `products/${id}`));
+      }
+    };
+
+    window.checkAdminPassword = function() {
+      const pwd = document.getElementById('adminPasswordInput').value;
+      if (pwd === "1234") {
+        isAdmin = true;
+        document.getElementById('adminLoginForm').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        renderProducts(allProducts);
+      } else {
+        alert('پاسۆڕد هەڵەیە!');
+      }
+    };
+
+    window.filterProducts = function() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = allProducts.filter(p => p.name.toLowerCase().includes(q));
+      renderProducts(filtered);
+    };
+
+    window.toggleAdminModal = function() {
+      document.getElementById('adminModal').classList.toggle('hidden');
+    };
+  </script>
+</body>
+</html>
